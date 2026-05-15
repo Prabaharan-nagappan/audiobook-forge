@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "audiobook-forge"
+version = "1.0.0"
+description = "Production-grade audiobook generator using free Microsoft neural TTS"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [{ name = "Audiobook Forge" }]
+keywords = ["audiobook", "tts", "text-to-speech", "edge-tts", "mp3", "neural"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "edge-tts>=6.1.0",
+    "tqdm>=4.65.0",
+    "pyyaml>=6.0",
+    "mutagen>=1.46.0",
+    "pydub>=0.25.1",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.23",
+    "hatch",
+]
+
+[project.scripts]
+audiobook-forge = "audiobook_forge.cli:main"
+audiobook-forge-gui = "audiobook_forge.gui:main"
+
+[project.urls]
+Homepage = "https://github.com/your-username/audiobook-forge"
+Issues = "https://github.com/your-username/audiobook-forge/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/audiobook_forge"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.23",
+    "hatch",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
